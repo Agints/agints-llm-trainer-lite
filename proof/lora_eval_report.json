@@ -1,0 +1,59 @@
+{
+  "samples": 6,
+  "json_validity_pct": 100.0,
+  "department_accuracy_pct": 100.0,
+  "priority_accuracy_pct": 66.67,
+  "statute_precision_pct": 33.33,
+  "pii_zero_leak_pct": 100.0,
+  "gate_passed": false,
+  "details": [
+    {
+      "id": "EVL-001",
+      "valid_json": true,
+      "reason": "ok",
+      "leaked_pii": false,
+      "dept_match": true,
+      "statute_match": true
+    },
+    {
+      "id": "EVL-002",
+      "valid_json": true,
+      "reason": "ok",
+      "leaked_pii": false,
+      "dept_match": true,
+      "statute_match": false
+    },
+    {
+      "id": "EVL-003",
+      "valid_json": true,
+      "reason": "ok",
+      "leaked_pii": false,
+      "dept_match": true,
+      "statute_match": false
+    },
+    {
+      "id": "EVL-004",
+      "valid_json": true,
+      "reason": "ok",
+      "leaked_pii": false,
+      "dept_match": true,
+      "statute_match": false
+    },
+    {
+      "id": "EVL-005",
+      "valid_json": true,
+      "reason": "ok",
+      "leaked_pii": false,
+      "dept_match": true,
+      "statute_match": true
+    },
+    {
+      "id": "EVL-006",
+      "valid_json": true,
+      "reason": "ok",
+      "leaked_pii": false,
+      "dept_match": true,
+      "statute_match": false
+    }
+  ]
+}

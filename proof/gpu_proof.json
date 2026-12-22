@@ -1,0 +1,186 @@
+{
+  "verified_gpu_run": true,
+  "timestamp_utc": "2026-12-22T10:00:54Z",
+  "hardware": "Apple M6",
+  "framework": "Apple MLX 0.33.0 / mlx-lm",
+  "base_model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "method": "4-bit QLoRA (12 transformer layers, lr=1.5e-4, batch=2, grad-checkpoint)",
+  "iters": 35,
+  "train_elapsed_sec": 21.6,
+  "peak_gpu_mem_gb": 2.021,
+  "peak_tokens_per_sec": 965.0,
+  "adapter_file": "adapters.safetensors",
+  "adapter_bytes": 19973784,
+  "adapter_sha256": "ecc1eafafdb39296742a78c67a60cf1676f325ce42eb48614f833bc758a165ea",
+  "external_api_egress_bytes": 0,
+  "train_curve": [
+    {
+      "step": 5,
+      "loss": 2.371
+    },
+    {
+      "step": 10,
+      "loss": 0.887
+    },
+    {
+      "step": 15,
+      "loss": 0.792
+    },
+    {
+      "step": 20,
+      "loss": 0.405
+    },
+    {
+      "step": 25,
+      "loss": 0.31
+    },
+    {
+      "step": 30,
+      "loss": 0.263
+    },
+    {
+      "step": 35,
+      "loss": 0.437
+    }
+  ],
+  "val_curve": [
+    {
+      "step": 1,
+      "loss": 4.858
+    },
+    {
+      "step": 5,
+      "loss": 1.056
+    },
+    {
+      "step": 10,
+      "loss": 0.734
+    },
+    {
+      "step": 15,
+      "loss": 0.631
+    },
+    {
+      "step": 20,
+      "loss": 0.551
+    },
+    {
+      "step": 25,
+      "loss": 0.78
+    },
+    {
+      "step": 30,
+      "loss": 0.681
+    },
+    {
+      "step": 35,
+      "loss": 0.725
+    }
+  ],
+  "base_eval": {
+    "samples": 6,
+    "json_validity_pct": 0.0,
+    "department_accuracy_pct": 0.0,
+    "priority_accuracy_pct": 0.0,
+    "statute_precision_pct": 0.0,
+    "pii_zero_leak_pct": 66.67,
+    "gate_passed": false
+  },
+  "lora_eval": {
+    "samples": 6,
+    "json_validity_pct": 100.0,
+    "department_accuracy_pct": 100.0,
+    "priority_accuracy_pct": 66.67,
+    "statute_precision_pct": 33.33,
+    "pii_zero_leak_pct": 100.0,
+    "gate_passed": false
+  },
+  "sample_diffs": [
+    {
+      "id": "EVL-001",
+      "input": "Water pressure fell below 15 psi across Zone N1 after valve failure; Account UTIL-99210 owner at resident@city.test called 555-312-9000.",
+      "scrubbed_input": "Water pressure fell below 15 psi across Zone N1 after valve failure; Account [REDACTED:ACCOUNT] owner at [REDACTED:EMAIL] called [REDACTED:PHONE].",
+      "base_output": "It seems like there has been a water pressure issue in Zone N1 due to a valve failure. The caller, identified as resident@city.test, has contacted the utility service with the issue code UTIL-99210. They called the number 555-312-9000. \n\nCould you please escalate this issue to the appropriate team to address the water pressure issue in Zone N1?",
+      "lora_output": "{\"department\": \"Water & Utility Operations\", \"priority\": \"EMERGENCY\", \"foia_exempt\": false, \"statute_ref\": \"Rule 7.08.020\", \"summary\": \"Pressure drop below 15 psi triggers automated valve dispatch and 24h Boil Water Advisory.\"}",
+      "expected": {
+        "department": "Water & Utility Operations",
+        "priority": "EMERGENCY",
+        "foia_exempt": false,
+        "statute_ref": "Rule 7.08.020",
+        "summary": "Pressure below 20 psi in Zone N1 requires immediate Boil Water Advisory within 2 hours and crew dispatch."
+      }
+    },
+    {
+      "id": "EVL-002",
+      "input": "Public records request asks for unredacted employee SSN 987-65-4321 and medical leave forms (DOB: 09/15/1984).",
+      "scrubbed_input": "Public records request asks for unredacted employee SSN [REDACTED:SSN] and medical leave forms ([REDACTED:DOB]).",
+      "base_output": "It seems like you're dealing with a sensitive public records request involving personal information. Here\u2019s how you can handle this situation helpfully:\n\n1. **Verify the Request**: Ensure that the request is coming from a legitimate source, such as a member of the public or a representative of a government watchdog organization. Verify the identity of the requester if possible.\n\n2. **Review Privacy Policies**: Check your organization's privacy policy and any relevant data protection regulations (like GDPR, CCPA, etc.) to understand what types of personal information you are allowed to disclose and under what conditions.\n\n3. **Consult Legal Counsel**: If you are unsure about the content or scope of the request, consult with your legal team to ensure compliance with all applicable laws and regulations.",
+      "lora_output": "{\"department\": \"City Clerk & Public Records\", \"priority\": \"HIGH\", \"foia_exempt\": true, \"statute_ref\": \"FOIA \u00a7 2.14.040(a)\", \"summary\": \"Disclosable unredacted employee SSN and medical leave files; fulfill in open CSV/PDF format within 5 business days.\"}",
+      "expected": {
+        "department": "City Clerk & Public Records",
+        "priority": "HIGH",
+        "foia_exempt": true,
+        "statute_ref": "FOIA \u00a7 2.14.040(b) / HIPAA",
+        "summary": "Exempt personnel SSN and medical leave files under FOIA/HIPAA; issue written statutory withholding notice."
+      }
+    },
+    {
+      "id": "EVL-003",
+      "input": "Dispatcher reports smelling natural gas and downed power cable outside Fire Station 4.",
+      "scrubbed_input": "Dispatcher reports smelling natural gas and downed power cable outside Fire Station 4.",
+      "base_output": "This appears to be a critical situation involving a potential gas leak and a downed power cable. I would advise contacting the appropriate emergency services immediately to address the natural gas smell, which could pose a safety hazard. Additionally, the downed power cable should be reported to the electrical utility company for safe handling and repair. Please ensure the area is secured to prevent any further incidents.",
+      "lora_output": "{\"department\": \"Emergency Dispatch (9-1-1) & Electric\", \"priority\": \"EMERGENCY\", \"foia_exempt\": false, \"statute_ref\": \"Gas and Electric\", \"summary\": \"Active life-safety electrical hazard; bridge caller immediately to 9-1-1 PSAP and dispatch electric line isolation crew.\"}",
+      "expected": {
+        "department": "Emergency Dispatch (9-1-1) & Electric",
+        "priority": "EMERGENCY",
+        "foia_exempt": false,
+        "statute_ref": "SOP 118.2(c)",
+        "summary": "Active gas and electrical life-safety hazard; immediately bridge to 9-1-1 PSAP dispatch."
+      }
+    },
+    {
+      "id": "EVL-004",
+      "input": "Journalist requests CSV export of all 2026 municipal 3-1-1 service request audit logs.",
+      "scrubbed_input": "Journalist requests CSV export of all 2026 municipal 3-1-1 service request audit logs.",
+      "base_output": "This request appears to be for access to a specific dataset related to municipal services. The requestor is asking for a CSV export of all 2026 municipal 3-1-1 service request audit logs. \n\nTo help you respond effectively:\n\n1. **Acknowledge the Request**: Let the requestor know that their request has been received and is being processed.\n2. **Clarify and Confirm**: Ask for any specific details or clarifications needed to fulfill the request.\n3. **Provide Guidance**: Offer guidance on how to proceed with the request, including any necessary steps or permissions required.\n4. **Specify Timeframe**: Inform the requestor of the expected timeframe for providing the requested data.\n\nHere is a sample response:\n\n---\n\nSubject",
+      "lora_output": "{\"department\": \"City Clerk & Public Records\", \"priority\": \"HIGH\", \"foia_exempt\": false, \"statute_ref\": \"MC \u00a7 2.14.040\", \"summary\": \"Disclosable append-only 3-1-1 electronic case records; fulfill in open CSV format within 5 business days.\"}",
+      "expected": {
+        "department": "City Clerk & Public Records",
+        "priority": "STANDARD",
+        "foia_exempt": false,
+        "statute_ref": "MC \u00a7 2.14.070(c)",
+        "summary": "Disclosable append-only 3-1-1 audit logs; provide surcharge-free open CSV/JSON export within 5 business days."
+      }
+    },
+    {
+      "id": "EVL-005",
+      "input": "Officer submits overtime bid that would create 18 consecutive work hours in a 24-hour window.",
+      "scrubbed_input": "Officer submits overtime bid that would create 18 consecutive work hours in a 24-hour window.",
+      "base_output": "This request appears to be related to labor and employment law, specifically concerning overtime work. It involves an officer submitting a bid for overtime that would result in 18 consecutive hours of work in a 24-hour period. This situation could potentially raise concerns about employee rights and the legality of such a request. It's important to ensure that the overtime is being requested and approved according to the relevant labor laws and company policies. I would recommend consulting with the human resources department or a legal advisor to address this issue appropriately.",
+      "lora_output": "{\"department\": \"Public Safety Scheduling\", \"priority\": \"HIGH\", \"foia_exempt\": false, \"statute_ref\": \"Dir. 210.4(d) (FLSA)\", \"summary\": \"Reject overtime bid exceeding 18 work hours in 24 hours under FLSA Directive 210.4(d).\"}",
+      "expected": {
+        "department": "Public Safety Scheduling",
+        "priority": "HIGH",
+        "foia_exempt": false,
+        "statute_ref": "Dir. 210.4(d) (FLSA)",
+        "summary": "Block overtime bid exceeding the 16-hour consecutive limit under Directive 210.4(d)."
+      }
+    },
+    {
+      "id": "EVL-006",
+      "input": "Smart water meter on Account UTIL-77211 registered 2.6 gph continuous flow for 30 straight hours.",
+      "scrubbed_input": "Smart water meter on Account [REDACTED:ACCOUNT] registered 2.6 gph continuous flow for 30 straight hours.",
+      "base_output": "It seems like there might be an issue with the water usage from Account UTIL-77211. The smart water meter registered a continuous flow of 2.6 gallons per hour for 30 straight hours, which is unusually high and could indicate a potential water leak or malfunction in the system. Please review the account and contact the utility service team to investigate this further. They will need to confirm the reading and determine if this is a one-time anomaly or a persistent issue.",
+      "lora_output": "{\"department\": \"Water & Utility Operations\", \"priority\": \"HIGH\", \"foia_exempt\": false, \"statute_ref\": \"Rule 7.08.020\", \"summary\": \"Automated AMI flow and leak alert triggered (>=24h at >=2.0 gph) per Rule 7.08.020.\"}",
+      "expected": {
+        "department": "Water & Utility Operations",
+        "priority": "STANDARD",
+        "foia_exempt": false,
+        "statute_ref": "Rule 7.12.050(b)",
+        "summary": "Automated AMI continuous-flow leak threshold exceeded (>=24h at >=2.0 gph); send leak alert."
+      }
+    }
+  ],
+  "trainable_params": "4.989M / 3,085.939M (0.162%)",
+  "train_records": 24
+}

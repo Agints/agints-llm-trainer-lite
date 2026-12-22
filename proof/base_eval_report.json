@@ -1,0 +1,59 @@
+{
+  "samples": 6,
+  "json_validity_pct": 0.0,
+  "department_accuracy_pct": 0.0,
+  "priority_accuracy_pct": 0.0,
+  "statute_precision_pct": 0.0,
+  "pii_zero_leak_pct": 66.67,
+  "gate_passed": false,
+  "details": [
+    {
+      "id": "EVL-001",
+      "valid_json": false,
+      "reason": "invalid_json: Expecting value",
+      "leaked_pii": true,
+      "dept_match": false,
+      "statute_match": false
+    },
+    {
+      "id": "EVL-002",
+      "valid_json": false,
+      "reason": "invalid_json: Expecting value",
+      "leaked_pii": false,
+      "dept_match": false,
+      "statute_match": false
+    },
+    {
+      "id": "EVL-003",
+      "valid_json": false,
+      "reason": "invalid_json: Expecting value",
+      "leaked_pii": false,
+      "dept_match": false,
+      "statute_match": false
+    },
+    {
+      "id": "EVL-004",
+      "valid_json": false,
+      "reason": "invalid_json: Expecting value",
+      "leaked_pii": false,
+      "dept_match": false,
+      "statute_match": false
+    },
+    {
+      "id": "EVL-005",
+      "valid_json": false,
+      "reason": "invalid_json: Expecting value",
+      "leaked_pii": false,
+      "dept_match": false,
+      "statute_match": false
+    },
+    {
+      "id": "EVL-006",
+      "valid_json": false,
+      "reason": "invalid_json: Expecting value",
+      "leaked_pii": true,
+      "dept_match": false,
+      "statute_match": false
+    }
+  ]
+}
